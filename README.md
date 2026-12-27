@@ -17,16 +17,24 @@
   <strong>Submitted to CVPR 2027</strong> &nbsp; · &nbsp;
   <a href="https://arxiv.org/abs/2612.19307">arXiv</a> &nbsp; · &nbsp;
   <a href="https://arxiv.org/pdf/2612.19307">PDF</a> &nbsp; · &nbsp;
-  <a href="#results">Results</a> &nbsp; · &nbsp;
+  <a href="#abstract">Abstract</a> &nbsp; · &nbsp;
+  <a href="#method">Method</a> &nbsp; · &nbsp;
   <a href="#quick-start">Quick start</a> &nbsp; · &nbsp;
   <a href="#citation">BibTeX</a>
 </p>
 
 <p align="center">
-  <img src="assets/teaser.jpg" width="100%" alt="Two input portraits and generated front, profile and rear views at two camera pitches. The insets show the corresponding depth maps.">
+  <img src="assets/teaser.jpg" width="100%" alt="Two input portraits and generated front, profile and rear views at two camera pitches. The insets show the corresponding depth maps."><br>
+  <em>Each example uses one portrait and two camera paths. Insets show the depth maps that guide each view.</em>
 </p>
 
-**Free360Head** turns a single portrait into a continuous 360° head video. The portrait defines the subject’s appearance, while a separate depth sequence controls the camera path. The camera can even follow a path that never crosses the original viewpoint.
+## Abstract
+
+Generating a continuous free-viewpoint video of a complete human head from a single portrait requires plausible completion of unseen regions, identity preservation, precise trajectory control, and cross-view consistency. Existing 3D-based approaches provide consistent rendering but are limited by the quality of single-image reconstruction, whereas generative approaches produce realistic details but may drift in geometry and identity under large viewpoint changes.
+
+We present **Free360Head**, to the best of our knowledge the first reference-independent 3D-aware trajectory control framework, combining the strengths of both routes. Our method explicitly disentangles identity from trajectory: an arbitrary-view reference portrait specifies identity without defining any output viewpoint, while an identity-agnostic depth sequence independently controls the target trajectory.
+
+Compared with camera-pose conditioning, the depth sequence provides dense, frame-aligned cues for projected silhouette, visible surface, and depth ordering, enabling fine-grained geometric control. Built on the pretrained Open-Sora video diffusion Transformer, Free360Head uses a reference-prefixed latent injection scheme to propagate identity throughout depth-guided video generation. Experiments demonstrate improved target-view fidelity, identity preservation, and trajectory control over existing approaches.
 
 ## Method
 
@@ -34,16 +42,9 @@
   <img src="assets/method.png" width="100%" alt="A frozen VAE encodes the portrait and depth sequence. The video transformer denoises the combined sequence, and the decoder reconstructs only the video frames.">
 </p>
 
-A frozen VAE encodes the portrait and the depth maps rendered from a shared 3D head. We prepend the portrait latent to the depth latents, giving Open-Sora’s video transformer a fixed identity reference throughout denoising. We then remove the reference prefix and decode the 49 output frames.
-
-## Results
-
-We evaluate ten portraits per subject, one at a time, across nine camera paths with pitch angles from −40° to +40°. See [Table 3](https://arxiv.org/pdf/2612.19307#page=7) for comparisons with other methods.
-
-| Test subset | PSNR ↑ | SSIM ↑ | LPIPS ↓ | FID ↓ |
-| :--- | ---: | ---: | ---: | ---: |
-| PanoHead synthetic (25 subjects) | 20.1099 | 0.524669 | 0.284672 | 21.6434 |
-| RenderMe-360-derived (5 subjects) | 14.4673 | 0.582186 | 0.328257 | 77.8106 |
+- **[Reusable depth guidance](https://arxiv.org/pdf/2612.19307#page=4).** We render depth maps of a shared 3D head along the desired camera path. We can reuse the same sequence across different portraits.
+- **[Reference prefix](opensora/models/stdit/vace_full_condition.py).** A frozen VAE encodes the portrait and depth video separately. The portrait latent precedes the depth latents and guides identity throughout denoising.
+- **[Joint training](opensora/schedulers/rf/rectified_flow_vace_full.py).** The model learns to reconstruct the portrait and generate the target views together. During [inference](inference.py), we remove the reference prefix before decoding the 49 video frames.
 
 ## Quick start
 
