@@ -1,0 +1,30 @@
+# PyTorch stack (CUDA 12.1)
+torch==2.2.2
+torchvision==0.17.2
+xformers==0.0.25.post1
+
+# Model and distributed training
+colossalai==0.4.9
+mmengine==0.10.7
+transformers==4.39.3
+tokenizers==0.15.2
+diffusers==0.29.0
+accelerate==0.29.2
+huggingface-hub==0.36.2
+safetensors==0.8.0
+peft==0.13.2
+bitsandbytes==0.43.3
+timm==0.9.16
+einops==0.8.2
+beartype==0.22.9
+
+# Data, video I/O and logging
+numpy==1.26.4
+pandas==2.3.3
+pandarallel==1.6.5
+av==12.0.0
+opencv-python==4.11.0.86
+pillow==12.3.0
+tqdm==4.68.4
+requests==2.34.2
+tensorboard==2.21.0
