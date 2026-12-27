@@ -17,7 +17,6 @@
   <strong>Submitted to CVPR 2027</strong> &nbsp; · &nbsp;
   <a href="https://arxiv.org/abs/2612.19307">arXiv</a> &nbsp; · &nbsp;
   <a href="https://arxiv.org/pdf/2612.19307">PDF</a> &nbsp; · &nbsp;
-  <a href="#abstract">Abstract</a> &nbsp; · &nbsp;
   <a href="#method">Method</a> &nbsp; · &nbsp;
   <a href="#quick-start">Quick start</a> &nbsp; · &nbsp;
   <a href="#citation">BibTeX</a>
@@ -27,14 +26,6 @@
   <img src="assets/teaser.jpg" width="100%" alt="Two input portraits and generated front, profile and rear views at two camera pitches. The insets show the corresponding depth maps."><br>
   <em>Each example uses one portrait and two camera paths. Insets show the depth maps that guide each view.</em>
 </p>
-
-## Abstract
-
-Generating a continuous free-viewpoint video of a complete human head from a single portrait requires plausible completion of unseen regions, identity preservation, precise trajectory control, and cross-view consistency. Existing 3D-based approaches provide consistent rendering but are limited by the quality of single-image reconstruction, whereas generative approaches produce realistic details but may drift in geometry and identity under large viewpoint changes.
-
-We present **Free360Head**, to the best of our knowledge the first reference-independent 3D-aware trajectory control framework, combining the strengths of both routes. Our method explicitly disentangles identity from trajectory: an arbitrary-view reference portrait specifies identity without defining any output viewpoint, while an identity-agnostic depth sequence independently controls the target trajectory.
-
-Compared with camera-pose conditioning, the depth sequence provides dense, frame-aligned cues for projected silhouette, visible surface, and depth ordering, enabling fine-grained geometric control. Built on the pretrained Open-Sora video diffusion Transformer, Free360Head uses a reference-prefixed latent injection scheme to propagate identity throughout depth-guided video generation. Experiments demonstrate improved target-view fidelity, identity preservation, and trajectory control over existing approaches.
 
 ## Method
 
